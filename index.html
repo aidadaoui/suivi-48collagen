@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi 48 Collagen Café</title>
+<meta name="claude:search" content="Page de suivi d'un projet de création de recettes de pâtisserie sucrées et salées. On y voit l'étape en cours, l'état de chaque recette, le planning, ce qui est attendu du client, les paiements et un journal d'avancement. Style sobre beige et vert sauge, comme un portail client ou un tableau de bord de projet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f0ea,#1b1916);--card:light-dark(#fbf9f5,#24211d);--ink:light-dark(#2b2420,#eee8df);
+--mute:light-dark(#6f665e,#a89f94);--line:light-dark(#ddd5ca,#3a352f);
+--sage:light-dark(#dce5d6,#2f3b2d);--green:light-dark(#3f6a47,#9cc7a1);--deep:light-dark(#2f4a35,#2a3a2c);
+--warn:light-dark(#b4532a,#f0946b);--warnbg:light-dark(#f7e3d8,#3c2a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:600;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.15;margin:0 0 18px;font-weight:600}
+h3{font-size:16px;margin:0 0 10px}
+p{margin:0 0 10px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+/* header */
+.top{background:var(--deep);color:#f4f0ea}
+.top .mute{color:#c9d6c6}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.mono{width:46px;height:46px;border:1.5px solid #f4f0ea;border-radius:50%;display:grid;place-items:center;font:500 17px Georgia,serif;flex:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.now{background:rgba(255,255,255,.08);border-radius:14px;padding:20px}
+.now b{display:block;font-size:22px;line-height:1.2;margin:4px 0 6px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:26px}
+.st{font-size:13px;line-height:1.3}
+.st i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.18);margin-bottom:8px;overflow:hidden;font-style:normal}
+.st i span{display:block;height:100%;background:#cfe5c8}
+.st.on{font-weight:600}
+nav.scroll{display:flex;gap:6px;margin-top:22px;overflow-x:auto;padding-bottom:4px}
+nav.scroll a{flex:none;color:#f4f0ea;text-decoration:none;font-size:14px;padding:10px 14px;border:1px solid rgba(255,255,255,.3);border-radius:22px}
+nav.scroll a:focus-visible,nav.scroll a:hover{background:rgba(255,255,255,.12)}
+/* recipes */
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:18px;font-size:14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.rc .k{font-size:13px;color:var(--mute)}
+.rc .n{font-weight:600;line-height:1.3}
+.chip{align-self:flex-start;font-size:13px;font-weight:500;padding:3px 10px;border-radius:12px;display:flex;align-items:center;gap:6px;background:var(--bg)}
+.track{display:flex;gap:3px;margin-top:4px}
+.track i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.track i.f{background:var(--green)}
+/* two cols */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.box.wait{background:var(--warnbg);border-color:transparent}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+ul.list li:first-child{border-top:0;padding-top:0}
+.box.wait ul.list li{border-color:rgba(180,83,42,.25)}
+.ck{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--mute);margin-top:3px;display:grid;place-items:center;font-size:12px;line-height:1}
+.ck.d{background:var(--green);border-color:var(--green);color:var(--card)}
+li .who{font-size:13px;color:var(--mute)}
+li.done .t{text-decoration:line-through;color:var(--mute)}
+/* planning */
+.plan{display:grid;gap:10px}
+.pr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:14px;align-items:center}
+.pr .lab{font-size:15px;line-height:1.3}
+.pr .lab small{display:block;color:var(--mute);font-size:13px}
+.bar{position:relative;height:30px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.bar span{position:absolute;top:0;bottom:0;background:var(--sage);border-radius:7px;display:flex;align-items:center;padding:0 10px;font-size:13px;white-space:nowrap;color:var(--ink)}
+.bar span.cur{background:var(--green);color:var(--card)}
+.weeks{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:14px;font-size:13px;color:var(--mute)}
+.weeks div:last-child{position:relative;height:18px}.weeks div:last-child span{position:absolute;transform:translateX(-50%)}.weeks div:last-child span:first-child{transform:none}.weeks div:last-child span:last-child{transform:translateX(-100%)}
+/* inspirations */
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:28px;text-align:center}
+.insp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.insp figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.insp img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.insp figcaption{padding:10px 12px;font-size:14px}
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap}
+.tot td{font-weight:600;border-bottom:0}
+/* journal */
+.jr{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.jr:first-child{border-top:0}
+.jr time{font-size:14px;color:var(--mute)}
+footer{font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.pr,.weeks{grid-template-columns:minmax(0,1fr);gap:6px}.weeks div:first-child{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top band">
+ <div class="wrap">
+  <div class="brand"><div class="mono">AD</div><div><strong>Aïda Daoui</strong><div class="mute small">Conseil en R&amp;D et formulation · Suivi de projet</div></div></div>
+  <div class="hero">
+   <div>
+    <h1>48 Collagen Café, gamme healthy</h1>
+    <p class="mute">11 recettes sucrées et salées, sans sucre raffiné ni beurre. Devis DEV-2026-001.</p>
+    <p class="small mute" id="upd"></p>
+   </div>
+   <div class="now" id="now"></div>
+  </div>
+  <div class="steps" id="steps"></div>
+  <nav class="scroll" aria-label="Sections">
+   <a href="#recettes">Recettes</a><a href="#attente">En attente</a><a href="#planning">Planning</a><a href="#inspirations">Inspirations</a><a href="#paiements">Paiements</a><a href="#journal">Journal</a>
+  </nav>
+ </div>
+</header>
+
+<section class="band" id="recettes">
+ <div class="wrap">
+  <h2>Les 11 recettes</h2>
+  <div class="legend" id="legend"></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band" id="attente" style="padding-top:0">
+ <div class="wrap cols">
+  <div class="box wait"><h3>En attente de votre part</h3><ul class="list" id="wait"></ul></div>
+  <div class="box"><h3>Cette semaine, de mon côté</h3><ul class="list" id="todo"></ul></div>
+ </div>
+</section>
+
+<section class="band" id="planning" style="padding-top:0">
+ <div class="wrap">
+  <h2>Planning</h2>
+  <p class="mute small" id="planNote"></p>
+  <div class="plan" id="plan"></div>
+ </div>
+</section>
+
+<section class="band" id="inspirations" style="padding-top:0">
+ <div class="wrap">
+  <h2>Inspirations</h2>
+  <div id="insp"></div>
+ </div>
+</section>
+
+<section class="band" id="paiements" style="padding-top:0">
+ <div class="wrap">
+  <h2>Paiements</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Échéance</th><th>Déclencheur</th><th class="num">Montant (DH HT)</th><th>Statut</th></tr></thead><tbody id="pay"></tbody></table></div>
+  <p class="small mute" style="margin-top:10px">L'étape 2 sera ajoutée ici après la dégustation, selon les recettes retenues (2 750 DH par recette sucrée, 2 000 DH par recette salée).</p>
+ </div>
+</section>
+
+<section class="band" id="journal" style="padding-top:0">
+ <div class="wrap">
+  <h2>Journal</h2>
+  <div id="jr"></div>
+ </div>
+</section>
+
+<footer class="band" style="padding-top:0">
+ <div class="wrap mute">Cette page montre l'avancement du projet. Les quantités et procédés détaillés sont remis avec les fiches techniques de l'étape 2. Contact : Aïda Daoui, 06 63 45 69 89, adaoui.pro@gmail.com</div>
+</footer>
+
+<script>
+{
+/* ======== DONNÉES DU PROJET : c'est ici que se font les mises à jour ======== */
+const D = {
+  maj: "2026-12-14",
+  etape: 0, // 0 = avant signature, 1..4 = étape en cours
+  maintenant: {titre: "Devis en cours de validation", texte: "Le projet démarre à la signature du devis et à la réception de l'acompte.", suite: "Prochaine échéance : signature avant le 24 décembre 2026"},
+  etapes: [
+    {nom: "Exploration et concepts", avance: 0},
+    {nom: "Mise au point des recettes", avance: 0},
+    {nom: "Passage à la production", avance: 0},
+    {nom: "Coordination et suivi", avance: 0}
+  ],
+  // statut : 0 à venir, 1 en essai, 2 prête pour la dégustation, 3 retenue, 4 en mise au point, 5 fiche technique livrée, 9 non retenue
+  recettes: [
+    {type: "Sucré", nom: "Concept sucré 1", statut: 0, note: ""},
+    {type: "Sucré", nom: "Concept sucré 2", statut: 0, note: ""},
+    {type: "Sucré", nom: "Concept sucré 3", statut: 0, note: ""},
+    {type: "Sucré", nom: "Concept sucré 4", statut: 0, note: ""},
+    {type: "Sucré", nom: "Concept sucré 5", statut: 0, note: ""},
+    {type: "Salé", nom: "Concept salé 1", statut: 0, note: ""},
+    {type: "Salé", nom: "Concept salé 2", statut: 0, note: ""},
+    {type: "Salé", nom: "Concept salé 3", statut: 0, note: ""},
+    {type: "Salé", nom: "Concept salé 4", statut: 0, note: ""},
+    {type: "Salé", nom: "Concept salé 5", statut: 0, note: ""},
+    {type: "Salé", nom: "Concept salé 6", statut: 0, note: ""}
+  ],
+  attente: [
+    {t: "Signature du devis (bon pour accord)", date: "avant le 24 décembre 2026", fait: false},
+    {t: "Acompte de l'étape 1 : 8 462,50 DH HT", date: "à la signature", fait: false},
+    {t: "Achat des ingrédients des essais", date: "liste envoyée à la signature", fait: false}
+  ],
+  semaine: [
+    {t: "Envoi du devis", fait: false},
+    {t: "Préparation de la liste des ingrédients des essais", fait: false}
+  ],
+  // Planning en semaines à partir du démarrage (acompte + ingrédients reçus)
+  depart: null, // date de démarrage "AAAA-MM-JJ" une fois connue
+  planning: [
+    {nom: "Fiches concept", detail: "11 fiches envoyées", debut: 0, duree: 1},
+    {nom: "Essais et réalisation", detail: "11 concepts en cuisine", debut: 1, duree: 2},
+    {nom: "Séance de dégustation", detail: "salé, puis sucré", debut: 3, duree: 0.4},
+    {nom: "Mise au point (étape 2)", detail: "sur bon de commande", debut: 3.4, duree: 3},
+    {nom: "Fiches techniques finales", detail: "remise", debut: 6.4, duree: 0.4}
+  ],
+  inspirations: [], // {img: "fichier.jpg", legende: "..."}
+  paiements: [
+    {ech: "Acompte étape 1 (50 %)", decl: "Signature", montant: 8462.5, statut: "À venir"},
+    {ech: "Solde étape 1 (50 %)", decl: "Jour de la dégustation", montant: 8462.5, statut: "À venir"}
+  ],
+  journal: [
+    {date: "2026-12-14", t: "Devis DEV-2026-001 finalisé : 4 étapes, 11 recettes, une séance de dégustation."},
+    {date: "2026-12-10", t: "Échange de cadrage : 5 recettes sucrées et 6 salées, sans sucre raffiné ni beurre, miel et sirop de dattes autorisés."}
+  ]
+};
+/* ============================================================================ */
+
+const S = [
+  {l: "À venir", c: "var(--line)"},
+  {l: "En essai", c: "#e0b04b"},
+  {l: "Prête pour la dégustation", c: "#7fa7c9"},
+  {l: "Retenue", c: "#7fb486"},
+  {l: "En mise au point", c: "#4f8a5a"},
+  {l: "Fiche technique livrée", c: "var(--deep)"}
+];
+const OUT = {l: "Non retenue", c: "var(--warn)"};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const pd = s => {const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d);};
+const fd = (dt, o) => dt.toLocaleDateString("fr-FR", o || {day: "numeric", month: "long", year: "numeric"});
+const $ = id => document.getElementById(id);
+const money = n => n.toLocaleString("fr-FR", {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2});
+
+$("upd").textContent = "Mis à jour le " + fd(pd(D.maj));
+$("now").innerHTML = `<span class="small mute">Où on en est</span><b>${esc(D.maintenant.titre)}</b><p class="small">${esc(D.maintenant.texte)}</p><p class="small" style="margin:0"><strong>${esc(D.maintenant.suite)}</strong></p>`;
+$("steps").innerHTML = D.etapes.map((e, i) =>
+  `<div class="st${D.etape === i+1 ? " on" : ""}"><i><span style="width:${Math.max(0, Math.min(100, e.avance))}%"></span></i>Étape ${i+1}<br>${esc(e.nom)}</div>`).join("");
+
+$("legend").innerHTML = S.map(s => `<span><i class="dot" style="background:${s.c}"></i>${s.l}</span>`).join("");
+$("grid").innerHTML = D.recettes.map(r => {
+  const s = r.statut === 9 ? OUT : S[r.statut] || S[0];
+  const n = r.statut === 9 ? 0 : r.statut;
+  return `<article class="rc"><span class="k">${esc(r.type)}</span><span class="n">${esc(r.nom)}</span>
+    <span class="chip"><i class="dot" style="background:${s.c}"></i>${s.l}</span>
+    <div class="track">${[1,2,3,4,5].map(k => `<i class="${k <= n ? "f" : ""}"></i>`).join("")}</div>
+    ${r.note ? `<span class="small mute">${esc(r.note)}</span>` : ""}</article>`;
+}).join("");
+
+const li = x => `<li class="${x.fait ? "done" : ""}"><span class="ck ${x.fait ? "d" : ""}">${x.fait ? "✓" : ""}</span><div><div class="t">${esc(x.t)}</div>${x.date ? `<div class="who">${esc(x.date)}</div>` : ""}</div></li>`;
+$("wait").innerHTML = D.attente.length ? D.attente.map(li).join("") : `<li><span></span><div class="mute">Rien en attente pour le moment.</div></li>`;
+$("todo").innerHTML = D.semaine.map(li).join("");
+
+const total = Math.max(...D.planning.map(p => p.debut + p.duree));
+$("planNote").textContent = D.depart
+  ? "Démarrage le " + fd(pd(D.depart)) + ". Durées indicatives."
+  : "Le calendrier démarre à la réception de l'acompte et des ingrédients. Durées indicatives, en semaines.";
+const wk = w => D.depart ? fd(new Date(pd(D.depart).getTime() + w*7*864e5), {day: "numeric", month: "short"}) : "S" + w;
+$("plan").innerHTML = `<div class="weeks"><div></div><div>${[0,2,4,6].filter(w => w < Math.ceil(total)).concat(Math.ceil(total)).map(w => `<span style="left:${w/Math.ceil(total)*100}%">${wk(w)}</span>`).join("")}</div></div>` +
+  D.planning.map((p, i) => `<div class="pr"><div class="lab">${esc(p.nom)}<small>${esc(p.detail)}</small></div>
+   <div class="bar"><span class="${p.encours ? "cur" : ""}" style="left:${p.debut/Math.ceil(total)*100}%;width:${Math.max(p.duree/Math.ceil(total)*100, 3)}%"></span></div></div>`).join("");
+
+$("insp").innerHTML = D.inspirations.length
+  ? `<div class="insp">${D.inspirations.map(x => `<figure><img src="${esc(x.img)}" alt="${esc(x.legende)}"><figcaption>${esc(x.legende)}</figcaption></figure>`).join("")}</div>`
+  : `<div class="empty"><h3>Les premières inspirations arrivent avec les fiches concept</h3><p class="mute small" style="margin:0">Tendances, associations de saveurs et références visuelles pour chaque recette.</p></div>`;
+
+$("pay").innerHTML = D.paiements.map(p => `<tr><td>${esc(p.ech)}</td><td>${esc(p.decl)}</td><td class="num">${money(p.montant)}</td><td>${esc(p.statut)}</td></tr>`).join("") +
+  `<tr class="tot"><td>Total étape 1</td><td></td><td class="num">${money(D.paiements.reduce((a, p) => a + p.montant, 0))}</td><td></td></tr>`;
+
+$("jr").innerHTML = D.journal.map(j => `<div class="jr"><time datetime="${esc(j.date)}">${fd(pd(j.date), {day: "numeric", month: "short", year: "numeric"})}</time><div>${esc(j.t)}</div></div>`).join("");
+}
+</script>
+</body>
+</html>
